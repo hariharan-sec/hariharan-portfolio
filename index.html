@@ -1,131 +1,127 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hariharan C | Cybersecurity Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hariharan C — Cybersecurity Portfolio</title>
+<meta name="description" content="Hariharan C, cybersecurity student at KIT Coimbatore. Explore five open-source projects in log analysis, file integrity, repository security and AI safety.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#faf6ed;--red:#ff795e;--line:#343536;--muted:#b7b7b5;scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:#111214;color:var(--ink);font:17px/1.6 Arial,sans-serif}
+main,nav,footer{width:min(1120px,89%);margin:auto}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover,button:hover{color:var(--red)}
+nav,.row,footer,form{display:flex;align-items:center;justify-content:space-between;gap:20px}
+nav{height:86px;border-bottom:1px solid var(--line);font-size:15px}
+.logo{font:bold 23px monospace;margin-right:auto;letter-spacing:-1px}
+em,.logo span,small,summary,button{color:var(--red);font-style:normal}
+small,.meta,button,form,pre,.label{font:13px/1.6 monospace}
+small,.label{text-transform:uppercase;letter-spacing:1.6px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:6%;padding:76px 0 94px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(68px,8.4vw,110px);line-height:.96;letter-spacing:-.08em;margin:27px 0}
+h2{font-size:clamp(36px,5vw,60px);letter-spacing:-.055em;line-height:1.12;margin:12px 0 36px}
+h3{letter-spacing:-.035em;font-size:24px}
+p,.meta{color:var(--muted)}
+.hero p{font-size:20px;max-width:485px}
+.actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:34px;font-size:15px;font-weight:bold}
+.primary{color:#151515;background:var(--red);padding:14px 22px;border-radius:7px}
+.primary:hover{background:var(--ink);color:#111}
+figure{margin:0;position:relative}
+figure:before{content:"";position:absolute;inset:-12px 12px 12px -12px;border:1px solid var(--red);border-radius:50% 50% 12px 12px;z-index:-1}
+img{display:block;width:100%;aspect-ratio:1/1.06;object-fit:cover;border-radius:50% 50% 12px 12px;animation:enter .7s ease-out}
+@keyframes enter{from{opacity:.3;transform:translateY(10px)}}
+figcaption{position:absolute;bottom:16px;right:-14px;background:#151618;border:1px solid #49494a;border-radius:5px;padding:8px 14px;font:12px monospace}
+section,footer{padding:65px 0;border-top:1px solid var(--line)}
+.project{display:grid;grid-template-columns:40px 1fr 1.7fr 25px;align-items:center;gap:18px;padding:24px 0;border-top:1px solid var(--line);transition:padding .2s}
+.project:hover{padding-left:10px}
+.project b{font-size:24px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:7%}
+details{border-bottom:1px solid var(--line);padding:15px 0}
+summary,button{cursor:pointer}
+details p{margin-top:10px}
+.terminal{background:#090b0d;border:1px solid #404143;border-radius:12px;align-self:center;overflow:hidden;min-width:0}
+.label{padding:13px 20px;background:#202124}
+pre{padding:20px;min-height:148px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#dededc}
+form{border-top:1px solid var(--line);padding:14px 20px;gap:10px}
+input{font:inherit;flex:1;min-width:0;background:none;border:none;color:white}
+button{border:0;background:none;padding:6px}
+footer{padding:24px 0;font-size:14px}
+@media(max-width:760px){
+nav{gap:15px;font-size:14px;height:68px}
+.hero,.split{grid-template-columns:1fr;gap:44px;padding:48px 0}
+figure{width:90%;margin:auto;max-width:400px}
+.hero p{font-size:17px}
+h1{font-size:15vw}
+.project{grid-template-columns:25px 1fr 24px;gap:10px}
+.project p{grid-area:2/2/3/4;font-size:16px}
+.actions{gap:17px;font-size:14px}
+.primary{padding:12px 15px}
+section{padding:44px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-<body>
-
-<header class="hero">
-
-    <div class="hero-image">
-        <img src="profile.jpg" alt="Hariharan C">
-    </div>
-
-    <div class="hero-content">
-        <h1>Hariharan C</h1>
-        <p>Cybersecurity Student | Technology Enthusiast</p>
-
-        <h3>
-            Technology enthusiast focused on Cybersecurity,
-            Programming, and Problem Solving.
-        </h3>
-
-        <a href="https://github.com/harihara42798-oss" target="_blank">GitHub</a>
-
-<a href="https://www.linkedin.com/in/hariharan-c-4a4615370" target="_blank">LinkedIn</a>
-    </div>
-
-</header>
-
-<section>
-    <h2>About Me</h2>
-    <p>
-        Technology enthusiast focused on Cybersecurity,
-        Programming, and Problem Solving.
-        Currently pursuing B.E. CSE Cybersecurity at
-        Kalaignar Karunanidhi Institute of Technology.
-    </p>
+<body id="top">
+<nav><a class="logo" href="#top">HC<span>_</span></a><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav>
+<main>
+<div class="hero">
+<div>
+<small>01 / Cybersecurity student</small>
+<h1>Hariharan<em> C.</em></h1>
+<p>I build tools to help people spot suspicious logins, track file changes and understand how AI systems handle untrusted input.</p>
+<div class="actions"><a class="primary" href="#work">View projects ↓</a><a href="HARIHARAN%201.pdf" download>Download résumé ↓</a></div>
+</div>
+<figure><img src="profile.jpg" alt="Hariharan beneath a flowering tree"><figcaption><em>●</em> Coimbatore, India</figcaption></figure>
+</div>
+<section id="work">
+<small>02 / Open source</small>
+<h2>Selected projects<em>.</em></h2>
+<a class="project" href="https://github.com/hariharan-sec/TraceLoom"><small>01</small><div><h3>TraceLoom</h3><span class="meta">JavaScript</span></div><p>Follow authentication events on a timeline to investigate suspicious sign-ins.</p><b>↗</b></a>
+<a class="project" href="https://github.com/hariharan-sec/RepoSentinel"><small>02</small><div><h3>RepoSentinel</h3><span class="meta">Python · Git</span></div><p>Compare commits and review security indicators in a repository.</p><b>↗</b></a>
+<a class="project" href="https://github.com/hariharan-sec/FileFort"><small>03</small><div><h3>FileFort</h3><span class="meta">Python · SHA-256</span></div><p>Compare file hashes against a saved snapshot to find changes.</p><b>↗</b></a>
+<a class="project" href="https://github.com/hariharan-sec/PromptGuard-AI"><small>04</small><div><h3>PromptGuard AI</h3><span class="meta">Python · FastAPI</span></div><p>Flag prompts that contain common attempts to override an AI system’s instructions.</p><b>↗</b></a>
+<a class="project" href="https://github.com/hariharan-sec/PhishLens-AI"><small>05</small><div><h3>PhishLens AI</h3><span class="meta">Python · FastAPI</span></div><p>Review potential phishing signals and see which rules triggered a warning.</p><b>↗</b></a>
 </section>
+<section class="split" id="about">
+<div><small>03 / Background</small>
+<h2>About me<em>.</em></h2>
+<p>I’m a second-year B.E. Computer Science and Engineering student specializing in cybersecurity at Kalaignar Karunanidhi Institute of Technology, Coimbatore. I’m learning ethical hacking and defensive security through small, testable projects.</p>
+<details open><summary>Skills &amp; tools</summary><p>Python, C, Java, JavaScript, HTML, CSS, Git, Linux and FastAPI.</p></details>
+<details><summary>Certifications</summary><p>IBM SkillsBuild — Cybersecurity Fundamentals and AI Literacy<br>Cisco Networking Academy — Python programming</p></details>
+<details><summary>Hackathons</summary><p>At KIT’s internal hackathon, I worked with Team Techno Titans on a concept for tracking plastic waste through recycling.</p></details>
+<details><summary>Research in progress</summary><p>SentinelGate AI explores how a zero-trust framework could check an AI agent’s permissions before it takes action.</p></details>
+</div>
+<div class="terminal">
+<div class="label"><em>●</em> &nbsp; hariharan-sec / terminal</div>
+<pre id="output" aria-live="polite">Explore my portfolio with a command.
 
-<section>
-    <h2>Education</h2>
-    <p>B.E. CSE Cybersecurity - 2nd Year</p>
-    <p>KIT - Kalaignar Karunanidhi Institute of Technology</p>
+Try: whoami, projects, skills, research,
+contact or clear.</pre>
+<form><label for="cmd"><em>guest ~ $</em></label><input id="cmd" placeholder="Type help" autocomplete="off" maxlength="40" aria-label="Portfolio command"><button>Run ↵</button></form>
+</div>
 </section>
-
-
-<section>
-    <h2>Skills</h2>
-
-    <p>C Programming</p>
-    <div class="skill-bar">
-        <div class="skill-fill" style="width:70%">70%</div>
-    </div>
-
-    <p>Python</p>
-    <div class="skill-bar">
-        <div class="skill-fill" style="width:65%">65%</div>
-    </div>
-
-    <p>Java</p>
-    <div class="skill-bar">
-        <div class="skill-fill" style="width:60%">60%</div>
-    </div>
-
-    <p>HTML</p>
-    <div class="skill-bar">
-        <div class="skill-fill" style="width:50%">50%</div>
-    </div>
-
-    <p>Cybersecurity</p>
-    <div class="skill-bar">
-        <div class="skill-fill" style="width:55%">55%</div>
-    </div>
+<section id="contact"><small>04 / Contact</small><h2>Let’s work together<em>.</em></h2>
+<p>Have a question about a project or an idea for a hackathon?</p>
+<div class="actions"><a class="primary" href="mailto:harihara42798@gmail.com">Email me ↗</a><a href="https://www.linkedin.com/in/hariharan-c-4a4615370">LinkedIn ↗</a><a href="https://github.com/hariharan-sec">GitHub ↗</a></div>
 </section>
-
-
-<section>
-    <h2>Certifications</h2>
-
-    <div class="card">
-        <h3>Cisco Python Certification</h3>
-        <p>Completed Python programming certification from Cisco Networking Academy.</p>
-    </div>
-
-    <div class="card">
-        <h3>Infosys Springboard Certification</h3>
-        <p>Completed technology and programming courses through Infosys Springboard.</p>
-    </div>
-
-</section>
-<section>
-    <h2>Projects</h2>
-    <p>Portfolio Website (Current Project)</p>
-    <p>More Projects Coming Soon...</p>
-</section>
-<section>
-    <h2>Resume</h2>
-
-    <a href="HARIHARAN 1.pdf" download class="resume-btn">
-        Download Resume
-    </a>
-</section>
-
-<section>
-    <h2>Contact Me</h2>
-
-    <div class="card">
-        <h3>Email</h3>
-        <p>harihara42798@gmail.com</p>
-    </div>
-
-    <div class="card">
-        <h3>GitHub</h3>
-        <p>github.com/harihara42798-oss</p>
-    </div>
-
-    <div class="card">
-        <h3>LinkedIn</h3>
-        <p>linkedin.com/in/hariharan-c-4a4615370</p>
-    </div>
-</section>
-
-<footer>
-    <p>© 2026 Hariharan C. All Rights Reserved.</p>
-</footer>
-
+</main>
+<footer><span>© 2026 Hariharan C</span><a href="#top">Back to top ↑</a></footer>
+<script>
+const output=document.querySelector('#output'),cmd=document.querySelector('#cmd');
+const commands=new Map([
+ ['help',output.textContent],['whoami',document.querySelector('#about p').textContent],
+ ['skills',document.querySelector('details p').textContent],
+ ['projects',Array.from(document.querySelectorAll('h3'),h=>h.textContent).join('\n')],
+ ['research',document.querySelector('details:last-of-type p').textContent],
+ ['contact','harihara42798@gmail.com\ngithub.com/hariharan-sec'],['clear','']
+]);
+document.querySelector('form').onsubmit=e=>{
+ e.preventDefault();
+ output.textContent=commands.get(cmd.value.trim().toLowerCase())??'Unknown command. Type help for options.';
+ cmd.value='';cmd.focus();
+};
+</script>
 </body>
 </html>
