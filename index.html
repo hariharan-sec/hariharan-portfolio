@@ -61,38 +61,85 @@ h1{font-size:15vw}
 section{padding:44px 0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body id="top">
-<nav><a class="logo" href="#top">HC<span>_</span></a><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav>
+
+:root{--ink:#101728;--red:#265fec;--muted:#475569;--line:#18254918;--paper:#fcfcfb;--card:#ffffffdb;color-scheme:light}
+:root.dark{--ink:#f2f6ff;--red:#80aaff;--muted:#b7c5dd;--line:#becfff29;--paper:#0c1322;--card:#141f32;color-scheme:dark}
+body{background:radial-gradient(var(--line) .6px,transparent .9px) 0 0/24px 24px,var(--paper);font:16px/1.55 'Segoe UI',Arial,sans-serif}
+nav,main,footer{width:min(1220px,89%)}
+nav{height:80px;padding-right:64px;border:none;font-size:13px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px/1.1 Arial;letter-spacing:-.6px;margin:0}
+.logo span{background:#2563eb;color:white;padding:10px 7px;border-radius:8px;font:700 12px Arial}
+.logo i{display:block;font:10px monospace;letter-spacing:1px;color:var(--muted)}
+.links,.pill,.tags span,.actions a,.social a,.controls button,article{background:var(--card);border:1px solid var(--line);box-shadow:0 2px 5px #1d355708;border-radius:11px}
+.links{display:flex;gap:2.2vw;border-radius:40px;padding:9px 22px}
+.darkbtn,.actions .darkbtn{background:var(--ink);color:var(--paper);border-radius:11px;padding:8px 16px}
+.darkbtn:hover,.actions .primary:hover,.controls button:hover{background:#194cc5;color:white}
+#lamp{position:fixed;top:0;right:3%;width:46px;height:115px;z-index:4;background:linear-gradient(#909caf,#909caf) center top/2px 30px no-repeat;touch-action:none}
+#lamp:before{content:'';position:absolute;top:26px;left:0;width:100%;height:25px;background:#fff2c4;border:1px solid #f6d882;border-radius:20px 20px 3px 3px;box-shadow:0 24px 38px #ffce39ab}
+.dark #lamp:before{background:#374151;box-shadow:none;border-color:#596582}
+#lamp span{position:absolute;left:50%;top:53px;height:46px;border-left:2px dotted #df9515;transition:.2s}
+#lamp span:after{content:'';position:absolute;bottom:-8px;left:-6px;width:10px;height:18px;border-radius:6px;background:#e69d20}
+#lamp:active span{height:72px}
+.strip{display:flex;justify-content:space-between;padding:25px 0;border-bottom:1px solid var(--line);color:var(--muted);font:11px monospace;letter-spacing:.7px}
+.hero{position:relative;isolation:isolate;grid-template-columns:52% 44%;gap:4%;padding:0;min-height:min(720px,76vh);overflow:hidden}
+.hero:before{content:'HARIHARAN';position:absolute;top:2%;right:0;font:bold min(14vw,194px) Arial;letter-spacing:-.065em;opacity:.045;z-index:-1}
+.intro{padding:55px 0;z-index:1}
+.pill,.tags,.social{font-size:12px}
+.pill{display:inline-block;padding:5px 13px;border-radius:30px}
+.pill b{color:#33ba91}
+h1{font-size:clamp(40px,4.55vw,65px);letter-spacing:-.05em;margin:24px 0 12px;line-height:1.12}
+h1 em,h2 em{font:italic 1.04em Georgia,serif}
+.hero h3{font-weight:500;line-height:1.3;color:var(--muted);max-width:550px}
+.hero p{font-size:16px;max-width:560px;margin:24px 0}
+strong{color:var(--ink)}
+.tags,.social,.actions,.controls{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.tags span,.social a{padding:6px 11px}
+.actions a{padding:12px 19px;font-size:14px;font-weight:500}
+.actions .primary{background:#2563eb;color:white}
+.social{margin-top:28px;color:var(--muted)}
+figure{align-self:end;width:100%;aspect-ratio:260/288;filter:drop-shadow(0 8px 23px #19254420)}
+figure:before{display:none}
+.crop{position:absolute;inset:0;overflow:hidden;clip-path:polygon(0 94%,8% 70%,11% 62%,14% 59%,22% 55%,36% 50%,38% 48%,39% 40%,36% 38%,33% 31%,33% 25%,29% 21%,30% 14%,35% 9%,42% 5%,49% 3%,57% 5%,62% 7%,66% 14%,68% 21%,64% 30%,60% 33%,58% 42%,59% 46%,65% 50%,80% 55%,86% 59%,89% 64%,96% 96%,91% 99%,91% 100%,7% 100%,7% 97%)}
+.crop img{position:absolute;width:588.077%;height:auto;aspect-ratio:auto;border-radius:0;left:-246.154%;top:-138.889%}
+.strip.end{border-top:1px solid var(--line);border-bottom:none}
+article,.project{padding:26px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:16px}
+article h3{margin:9px 0}
+.project{display:flex;flex-direction:column;gap:12px;text-align:center;justify-content:center;min-height:300px;width:min(550px,77%);margin:auto;box-shadow:0 15px 36px #153e8114;transition:transform .4s,opacity .4s;position:relative}
+.project:hover{padding:26px}
+.project h3{font-size:32px}
+.project b{color:var(--red);font-size:16px}
+.deck{display:grid;perspective:1100px;overflow:hidden;padding:35px 0}
+.deck .project{grid-area:1/1}
+.project[hidden]{display:none}
+.project.side{transform:translateX(var(--shift)) scale(.8) rotateY(var(--angle));opacity:.46;z-index:0}
+.project.active{z-index:1}
+.controls{justify-content:center}
+.controls button{padding:9px 15px;color:var(--ink)}
+.controls button[aria-pressed=true]{background:#2563eb;color:white}
+.terminal{color:white}
+@media(max-width:1000px){nav{flex-wrap:wrap;height:auto;padding:18px 45px 10px 0;gap:15px}.links{order:3;flex-basis:100%;overflow:auto;gap:20px}.strip span:nth-child(2){display:none}}
+@media(max-width:760px){.hero{display:flex;flex-direction:column;align-items:stretch}.intro{padding:36px 0 0}.hero h3{font-size:20px}.actions a{padding:10px;font-size:13px}.strip{font-size:10px;gap:10px}.links{min-width:0;flex-basis:100%}figure{margin:12px auto 0;width:83%}.logo{font-size:15px}.darkbtn{padding:7px 10px}.project{width:86%;padding:17px}.project h3{font-size:25px}.project.side{opacity:.2}.controls button{padding:7px 10px}.hero:before{top:65%}#lamp{transform:scale(.75);transform-origin:top}.strip span:last-child{text-align:right}}
+</style></head><body id="top">
+<button id="lamp" aria-label="Toggle dark mode" title="Pull for dark or light mode"><span></span></button>
+<nav><a class="logo" href="#top"><span>HC</span><div>Hariharan C<i>CSE · KIT</i></div></a>
+<div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#activities">Activities</a><a href="#skills">Skills</a><a href="#credentials">Certificates</a><a href="#contact">Contact</a></div>
+<a class="darkbtn" href="#resume">▤ &nbsp; Resume</a></nav>
 <main>
-<div class="hero">
-<div>
-<small>01 / Cybersecurity student</small>
-<h1>Hariharan<em> C.</em></h1>
-<p>I build tools to help people spot suspicious logins, track file changes and understand how AI systems handle untrusted input.</p>
-<div class="actions"><a class="primary" href="#work">View projects ↓</a><a href="HARIHARAN%201.pdf" download>Download résumé ↓</a></div>
-</div>
-<figure><img src="profile.jpg" alt="Hariharan beneath a flowering tree"><figcaption><em>●</em> Coimbatore, India</figcaption></figure>
-</div>
-<section id="work">
-<small>02 / Open source</small>
-<h2>Selected projects<em>.</em></h2>
-<a class="project" href="https://github.com/hariharan-sec/TraceLoom"><small>01</small><div><h3>TraceLoom</h3><span class="meta">JavaScript</span></div><p>Follow authentication events on a timeline to investigate suspicious sign-ins.</p><b>↗</b></a>
-<a class="project" href="https://github.com/hariharan-sec/RepoSentinel"><small>02</small><div><h3>RepoSentinel</h3><span class="meta">Python · Git</span></div><p>Compare commits and review security indicators in a repository.</p><b>↗</b></a>
-<a class="project" href="https://github.com/hariharan-sec/FileFort"><small>03</small><div><h3>FileFort</h3><span class="meta">Python · SHA-256</span></div><p>Compare file hashes against a saved snapshot to find changes.</p><b>↗</b></a>
-<a class="project" href="https://github.com/hariharan-sec/PromptGuard-AI"><small>04</small><div><h3>PromptGuard AI</h3><span class="meta">Python · FastAPI</span></div><p>Flag prompts that contain common attempts to override an AI system’s instructions.</p><b>↗</b></a>
-<a class="project" href="https://github.com/hariharan-sec/PhishLens-AI"><small>05</small><div><h3>PhishLens AI</h3><span class="meta">Python · FastAPI</span></div><p>Review potential phishing signals and see which rules triggered a warning.</p><b>↗</b></a>
-</section>
-<section class="split" id="about">
-<div><small>03 / Background</small>
-<h2>About me<em>.</em></h2>
-<p>I’m a second-year B.E. Computer Science and Engineering student specializing in cybersecurity at Kalaignar Karunanidhi Institute of Technology, Coimbatore. I’m learning ethical hacking and defensive security through small, testable projects.</p>
-<details open><summary>Skills &amp; tools</summary><p>Python, C, Java, JavaScript, HTML, CSS, Git, Linux and FastAPI.</p></details>
-<details><summary>Certifications</summary><p>IBM SkillsBuild — Cybersecurity Fundamentals and AI Literacy<br>Cisco Networking Academy — Python programming</p></details>
-<details><summary>Hackathons</summary><p>At KIT’s internal hackathon, I worked with Team Techno Titans on a concept for tracking plastic waste through recycling.</p></details>
-<details><summary>Research in progress</summary><p>SentinelGate AI explores how a zero-trust framework could check an AI agent’s permissions before it takes action.</p></details>
-</div>
+<div class="strip"><span><em>[ 01 / 06 ]</em> · PORTFOLIO</span><span>KIT COIMBATORE · B.E. CSE (CYBERSECURITY) 2025–2029</span><span>⌖ Coimbatore, Tamil Nadu</span></div>
+<div class="hero"><div class="intro">
+<div class="pill"><b>●</b> &nbsp; Cybersecurity Student &nbsp; | &nbsp; <em>Open to internships</em></div>
+<h1>Hi, I'm <em>Hariharan C</em></h1>
+<h3>Building tools for defensive security and safer AI applications</h3>
+<p>I'm a second-year undergraduate at <strong>KIT, Coimbatore (2025–2029)</strong>. I build tools to investigate unusual logins, track changes to files and spot risky instructions in AI prompts.</p>
+<div class="tags"><span><em>◇</em> KIT Coimbatore</span><span><em>❮/❯</em> Cybersecurity &amp; AI</span><span><em>◎</em> Class of 2029</span></div>
+<div class="actions"><a class="primary" href="#projects">Explore My Work ↓</a><a class="darkbtn" href="HARIHARAN%201.pdf">▤ &nbsp; View Resume</a><a href="#contact">✉ &nbsp; Get in Touch</a></div>
+<div class="social">Connect: <a href="https://github.com/hariharan-sec">GitHub</a><a href="https://www.linkedin.com/in/hariharan-c-4a4615370">LinkedIn</a><a href="mailto:harihara42798@gmail.com">✉ Email</a></div></div>
+<figure><div class="crop"><img src="profile.jpg" alt="Hariharan C"></div></figure></div>
+<div class="strip end"><span>TAMIL NADU · INDIA</span><a href="#about">SCROLL TO EXPLORE ↓</a><span>2026 EDITION</span></div>
+<section id="about" class="split"><div><small>02 / Background &amp; education</small><h2>About <em>Me</em></h2>
+<p>I'm studying Computer Science and Engineering with a specialization in cybersecurity at Kalaignar Karunanidhi Institute of Technology. My goal is to become an ethical hacker.</p><br>
+<article><h3>How I learn</h3><p>I start with a question like “What changed since my last scan?” Then I build a small tool, try it on sample data and check which changes it missed.</p></article></div>
 <div class="terminal">
 <div class="label"><em>●</em> &nbsp; hariharan-sec / terminal</div>
 <pre id="output" aria-live="polite">Explore my portfolio with a command.
@@ -102,7 +149,25 @@ contact or clear.</pre>
 <form><label for="cmd"><em>guest ~ $</em></label><input id="cmd" placeholder="Type help" autocomplete="off" maxlength="40" aria-label="Portfolio command"><button>Run ↵</button></form>
 </div>
 </section>
-<section id="contact"><small>04 / Contact</small><h2>Let’s work together<em>.</em></h2>
+
+<section id="projects"><small>03 / Featured work</small><h2>Security <em>Projects</em></h2>
+<div class="controls" id="filters"><button>All projects</button><button>Monitoring</button><button>Integrity</button><button>Screening</button></div>
+<div class="deck"><a class="project" href="https://github.com/hariharan-sec/TraceLoom"><small>01</small><div><h3>TraceLoom</h3><span class="meta">JavaScript</span></div><p>Follow authentication events on a timeline to investigate suspicious sign-ins.</p><b>View on GitHub ↗</b></a>
+<a class="project" href="https://github.com/hariharan-sec/RepoSentinel"><small>02</small><div><h3>RepoSentinel</h3><span class="meta">Python · Git</span></div><p>Compare commits and review security indicators in a repository.</p><b>View on GitHub ↗</b></a>
+<a class="project" href="https://github.com/hariharan-sec/FileFort"><small>03</small><div><h3>FileFort</h3><span class="meta">Python · SHA-256</span></div><p>Compare file hashes against a saved snapshot to find changes.</p><b>View on GitHub ↗</b></a>
+<a class="project" href="https://github.com/hariharan-sec/PromptGuard-AI"><small>04</small><div><h3>PromptGuard AI</h3><span class="meta">Python · FastAPI</span></div><p>Flag prompts that contain common attempts to override an AI system’s instructions.</p><b>View on GitHub ↗</b></a>
+<a class="project" href="https://github.com/hariharan-sec/PhishLens-AI"><small>05</small><div><h3>PhishLens AI</h3><span class="meta">Python · FastAPI</span></div><p>Review potential phishing signals and see which rules triggered a warning.</p><b>View on GitHub ↗</b></a>
+</div>
+<div class="controls"><button id="prev" aria-label="Previous project">←</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next project">→</button></div></section>
+<section id="research"><small>04 / Research in progress</small><h2>SentinelGate <em>AI</em></h2>
+<article><h3>A Zero-Trust Security Framework for AI Agent Protection</h3><p id="study">How can an AI agent check whether it has permission to perform a specific action? My proposed framework checks identity, requested access and task context before a tool can run.</p></article></section>
+<section id="activities"><small>05 / Achievements &amp; activities</small><h2>Beyond the <em>Classroom</em></h2>
+<div class="cards"><article><small>2025 · Hackathon</small><h3>Techno Titans</h3><p>Our team proposed a way to track plastic waste through recycling at KIT’s internal hackathon.</p></article><article><small>2025 · Competition</small><h3>PSG Tech Shristhi</h3><p>I won a cash prize at Shristhi 2k25.</p></article><article><small>2026 · Buildathon</small><h3>Education portal</h3><p>I worked on frontend integration for student and teacher workflows in a team project.</p></article></div></section>
+<section id="skills"><small>06 / Technical skills</small><h2>Tools &amp; <em>Technologies</em></h2>
+<div class="cards" id="tools"><article><h3>Programming</h3><p>Python, Java, C, JavaScript</p></article><article><h3>Web &amp; data</h3><p>HTML, CSS, FastAPI, SQL</p></article><article><h3>Security</h3><p>Linux, Git, log analysis, file integrity monitoring</p></article></div></section>
+<section id="credentials"><small>Courses</small><h2>Certificates &amp; <em>Credentials</em></h2><div class="cards"><article><small>IBM SkillsBuild</small><h3>Cybersecurity Fundamentals</h3></article><article><small>IBM SkillsBuild</small><h3>AI Literacy</h3></article><article><small>Cisco Networking Academy</small><h3>Python Programming</h3></article></div></section>
+<section id="resume"><small>Curriculum vitae</small><h2>My <em>Resume</em></h2><div class="actions"><a class="primary" href="HARIHARAN%201.pdf" download>Download PDF ↓</a><a href="HARIHARAN%201.pdf">View Resume ↗</a></div></section>
+<section id="contact"><small>Contact &amp; collaboration</small><h2>Let’s work together<em>.</em></h2>
 <p>Have a question about a project or an idea for a hackathon?</p>
 <div class="actions"><a class="primary" href="mailto:harihara42798@gmail.com">Email me ↗</a><a href="https://www.linkedin.com/in/hariharan-c-4a4615370">LinkedIn ↗</a><a href="https://github.com/hariharan-sec">GitHub ↗</a></div>
 </section>
@@ -112,9 +177,9 @@ contact or clear.</pre>
 const output=document.querySelector('#output'),cmd=document.querySelector('#cmd');
 const commands=new Map([
  ['help',output.textContent],['whoami',document.querySelector('#about p').textContent],
- ['skills',document.querySelector('details p').textContent],
- ['projects',Array.from(document.querySelectorAll('h3'),h=>h.textContent).join('\n')],
- ['research',document.querySelector('details:last-of-type p').textContent],
+ ['skills',Array.from(document.querySelectorAll('#tools p'),p=>p.textContent).join(' / ')],
+ ['projects',Array.from(document.querySelectorAll('.project h3'),h=>h.textContent).join('\n')],
+ ['research',document.querySelector('#study').textContent],
  ['contact','harihara42798@gmail.com\ngithub.com/hariharan-sec'],['clear','']
 ]);
 document.querySelector('form').onsubmit=e=>{
@@ -122,6 +187,40 @@ document.querySelector('form').onsubmit=e=>{
  output.textContent=commands.get(cmd.value.trim().toLowerCase())??'Unknown command. Type help for options.';
  cmd.value='';cmd.focus();
 };
+
+const lamp=document.querySelector('#lamp'),root=document.documentElement;
+try{root.classList.toggle('dark',localStorage.theme==='dark')}catch{}
+lamp.onclick=()=>{root.classList.toggle('dark');try{localStorage.theme=root.classList.contains('dark')?'dark':'light'}catch{}};
+lamp.onpointerdown=e=>lamp.setPointerCapture(e.pointerId);
+const cards=[...document.querySelectorAll('.project')],filters=[...document.querySelectorAll('#filters button')];
+let current=0,items=cards;
+function show(i){
+ current=(i+items.length)%items.length;
+ cards.forEach(c=>{
+ let j=items.indexOf(c),d=(j-current+items.length)%items.length;
+ if(d>1&&d===items.length-1)d=-1;
+ c.hidden=j<0||Math.abs(d)>1;c.className='project '+(d?'side':'active');
+ c.style.setProperty('--shift',d*72+'%');c.style.setProperty('--angle',-d*28+'deg');
+ c.tabIndex=d?-1:0;
+ });
+ document.querySelector('#count').textContent='Project '+(current+1)+' of '+items.length;
+ document.querySelectorAll('#prev,#next').forEach(b=>b.disabled=items.length===1)
+}
+filters.forEach((b,k)=>b.onclick=()=>{
+ filters.forEach(f=>f.setAttribute('aria-pressed',f===b));
+ items=cards.filter((c,i)=>!k||[1,2,2,3,3][i]===k);show(0);
+});
+filters[0].click();
+document.querySelector('#prev').onclick=()=>show(current-1);
+document.querySelector('#next').onclick=()=>show(current+1);
+document.querySelector('#projects').onkeydown=e=>{
+ if(e.key==='ArrowRight')show(current+1);
+ if(e.key==='ArrowLeft')show(current-1);
+};
+let start;
+const deck=document.querySelector('.deck');
+deck.ontouchstart=e=>start=e.touches[0].clientX;
+deck.ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>55)show(current-Math.sign(dx))};
 </script>
 </body>
 </html>
